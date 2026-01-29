@@ -101,6 +101,22 @@ export default function AppPage() {
     setEvents(events.map(e => e.id === updatedEvent.id ? updatedEvent : e));
   };
 
+  const deleteEvent = (eventId: string) => {
+    setEvents(events.filter(e => e.id !== eventId));
+    setSelectedEvents(prev => {
+      const newSet = new Set(prev);
+      newSet.delete(eventId);
+      return newSet;
+    });
+  };
+
+  const clearAll = () => {
+    setText("");
+    setEvents([]);
+    setSelectedEvents(new Set());
+    setError(null);
+  };
+
   const selectAll = () => {
     setSelectedEvents(new Set(events.map(e => e.id)));
   };
@@ -224,24 +240,37 @@ Example:
               )}
             </div>
 
-            {/* Parse Button */}
-            <button
-              onClick={handleParse}
-              disabled={loading || !text.trim()}
-              className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:cursor-not-allowed px-6 py-3 rounded-lg font-semibold transition-colors min-w-[140px]"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  Parsing...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-4 h-4" />
-                  Parse Text
-                </>
+            {/* Action Buttons */}
+            <div className="flex gap-2">
+              <button
+                onClick={handleParse}
+                disabled={loading || !text.trim()}
+                className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:cursor-not-allowed px-6 py-3 rounded-lg font-semibold transition-colors min-w-[140px]"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Parsing...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    Parse Text
+                  </>
+                )}
+              </button>
+              
+              {(text || events.length > 0) && (
+                <button
+                  onClick={clearAll}
+                  disabled={loading}
+                  className="flex items-center justify-center gap-2 bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 disabled:cursor-not-allowed px-4 py-3 rounded-lg font-semibold transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                  Clear
+                </button>
               )}
-            </button>
+            </div>
           </div>
         </div>
 
@@ -285,6 +314,7 @@ Example:
                   selected={selectedEvents.has(event.id)}
                   onToggle={() => toggleEvent(event.id)}
                   onUpdate={updateEvent}
+                  onDelete={() => deleteEvent(event.id)}
                 />
               ))}
             </div>

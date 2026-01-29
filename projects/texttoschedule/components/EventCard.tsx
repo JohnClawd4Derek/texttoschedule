@@ -8,9 +8,10 @@ interface EventCardProps {
   selected: boolean;
   onToggle: () => void;
   onUpdate: (event: CalendarEvent) => void;
+  onDelete: () => void;
 }
 
-export function EventCard({ event, selected, onToggle, onUpdate }: EventCardProps) {
+export function EventCard({ event, selected, onToggle, onUpdate, onDelete }: EventCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editedEvent, setEditedEvent] = useState(event);
 
@@ -180,15 +181,28 @@ export function EventCard({ event, selected, onToggle, onUpdate }: EventCardProp
             )}
           </div>
 
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsEditing(true);
-            }}
-            className="mt-3 text-sm text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            Edit event
-          </button>
+          <div className="flex gap-3 mt-3">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsEditing(true);
+              }}
+              className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Edit event
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                if (confirm("Delete this event?")) {
+                  onDelete();
+                }
+              }}
+              className="text-sm text-red-600 dark:text-red-400 hover:underline"
+            >
+              Delete
+            </button>
+          </div>
         </div>
       </div>
     </div>
