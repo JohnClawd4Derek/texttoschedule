@@ -2,6 +2,9 @@
 
 Turn any text into calendar events using AI.
 
+**Live Demo:** [texttoschedule.vercel.app](https://texttoschedule.vercel.app)  
+**GitHub:** [JohnClawd4Derek/texttoschedule](https://github.com/JohnClawd4Derek/texttoschedule)
+
 ## Features
 
 - 🧠 **AI-Powered Extraction** - Paste emails, notes, messages and extract events automatically
