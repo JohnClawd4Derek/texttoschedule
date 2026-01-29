@@ -16,6 +16,21 @@ import { CalendarEvent } from "@/types";
 import { cn, TIMEZONES, getUserTimezone } from "@/lib/utils";
 import { EventCard } from "@/components/EventCard";
 
+const EXAMPLE_TEXTS = [
+  {
+    label: "Meetings",
+    text: "Let's meet tomorrow at 2pm for coffee at Blue Bottle.\n\nTeam standup every Monday at 10am via Zoom (https://zoom.us/j/123456789).\n\nDinner with Sarah on Friday at 7:30pm at Nobu Downtown."
+  },
+  {
+    label: "Work Schedule",
+    text: "Client presentation on Jan 30 at 3pm in Conference Room A\nCode review session Thursday 2-3pm\nLunch and learn next Tuesday at noon"
+  },
+  {
+    label: "Travel",
+    text: "Flight to NYC on Feb 5 at 8:30am from SFO\nHotel check-in at Hilton Midtown on Feb 5 at 4pm\nReturn flight Feb 8 at 6pm"
+  }
+];
+
 export default function AppPage() {
   const [text, setText] = useState("");
   const [timezone, setTimezone] = useState("America/Los_Angeles");
@@ -155,6 +170,22 @@ Example:
 - Dinner with Sarah on Friday at 7:30pm at Nobu"
             className="w-full h-48 bg-gray-900/50 rounded-xl p-4 text-gray-100 placeholder-gray-500 border border-gray-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none transition-colors"
           />
+
+          {/* Example Buttons */}
+          {!text && (
+            <div className="flex items-center gap-2 mt-3 flex-wrap">
+              <span className="text-sm text-gray-500">Try an example:</span>
+              {EXAMPLE_TEXTS.map((example) => (
+                <button
+                  key={example.label}
+                  onClick={() => setText(example.text)}
+                  className="text-sm px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-md transition-colors"
+                >
+                  {example.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-col sm:flex-row gap-4 mt-4">
             {/* Timezone Selector */}
